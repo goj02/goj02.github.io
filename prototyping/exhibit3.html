@@ -3,8 +3,67 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FBX Viewer</title>
+  <title>Exhibit Design Example</title>
+  <style>
+    a:link {
+      color:#cccccc;
+    }
+    a:visited{
+      color:#aaaaaa;
+    }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      font-family: system-ui, sans-serif;
+      background: #111;
+      color: #eee;
+    }
+
+    body {
+      padding: 50px 300px;
+      box-sizing: border-box;
+    }
+
+    #sceneWrap {
+      position: relative;
+      width: 100%;
+      height: 70vh;
+      min-height: 480px;
+      overflow: hidden;
+      margin-bottom: 50px;
+    }
+
+    #info {
+      height: auto;
+      min-height: 30vh;
+      padding: 16px;
+      background: #1b1b1b;
+      box-sizing: border-box;
+    }
+
+    #popup {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      display: none;
+      max-width: 280px;
+      background: rgba(0, 0, 0, 0.88);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      z-index: 5;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    canvas {
+      display: block;
+    }
+  </style>
 
   <script type="importmap">
     {
@@ -14,266 +73,448 @@
       }
     }
   </script>
-
-  <style>
-    html, body {
-      margin: 0;
-      height: 100%;
-      font-family: Arial, sans-serif;
-      background: #111;
-      color: #eee;
-    }
-    .page { max-width: 1100px; margin: 0 auto; padding: 16px; }
-    #roomContainer {
-      width: 100%;
-      height: 70vh;
-      min-height: 500px;
-      border: 1px solid #333;
-      border-radius: 12px;
-      overflow: hidden;
-      position: relative;
-      background: #000;
-      cursor: default;
-    }
-    #loading {
-      position: absolute;
-      inset: 12px auto auto 12px;
-      z-index: 2;
-      background: rgba(0,0,0,0.55);
-      color: #fff;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      pointer-events: none;
-    }
-    #description {
-      margin-top: 12px;
-      padding: 12px 14px;
-      background: #1b1b1b;
-      border: 1px solid #333;
-      border-radius: 12px;
-      line-height: 1.5;
-    }
-    #popup {
-      position: fixed;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0,0,0,0.55);
-      z-index: 10;
-    }
-    #popupContent {
-      background: #fff;
-      color: #111;
-      max-width: 360px;
-      width: calc(100% - 32px);
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-    }
-    #closePopup {
-      margin-top: 14px;
-      padding: 8px 12px;
-      border: 0;
-      border-radius: 8px;
-      cursor: pointer;
-      background: #111;
-      color: #fff;
-    }
-  </style>
 </head>
 <body>
-  <div class="page">
-    <div id="roomContainer">
-      <div id="loading">Loading model and metadata…</div>
-    </div>
-    <div id="description">
-      An FBX scene loaded in Three.js. Hover and click the named objects listed in the metadata file.
-    </div>
+  <h1>Star Lifecycle Exhibit Visualization</h1>
+  <div id="sceneWrap">
+    <div id="popup"></div>
   </div>
+  <div id="info">
+    <p>
+      Click on objects in the exhibit visualization to see its description.
+    </p>
+    <p><strong>
+      <a href="media/StarLifecycleExhibit-InterpretiveMasterPlan.pdf" target="_blank" rel="noreferrer">Click to view the Interpretive Master Plan.</a>
+    </strong></p>
 
-  <div id="popup">
-    <div id="popupContent">
-      <h3 id="popupTitle"></h3>
-      <p id="popupText"></p>
-      <button id="closePopup">Close</button>
-    </div>
+    <table border="1" cellpadding="6" cellspacing="0" background-color="00ee11">
+      <tr>
+        <th colspan="4">Stellar Life Cycle Interpretive Master Plan</th>
+      </tr>
+      <tr>
+        <td colspan="4"><strong>Overarching Theme</strong></th>
+      </tr>
+      <tr>
+        <td colspan="4"><i>Interactive demonstration of the life cycle of stars</i></td>
+      </tr>
+      <tr>
+        <td colspan="4"><strong>Key Messages</strong></td>
+      </tr>
+      <tr>
+        <td colspan="4">
+          <ul>
+            <li>Stars are formed when interstellar gas and dust are compressed by gravity.</li>
+            <li>Stars may have different characteristics and fates depending on the amounf of mass that formed the star, and the interactions with gravity.</li>
+            <li>The remnants of dead stars form the basis for new stars.</li>
+          </ul>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="4"><strong>Target Audiences</strong></td>
+      </tr>
+      <tr>
+        <td colspan="4">General audiences, ages 5+</td>
+      </tr>
+
+      <tr>
+        <td colspan="4"><strong>Learning Outcomes</strong></td>
+      </tr>
+
+      <tr>
+        <td>
+          <i>Intellectual outcomes:</i>
+          <p>Visitors will learn how stars form, what occurs during their lifetime, and what happens at the end of their lifetime.</p>
+        </td>
+
+        <td>
+          <i>Emotional outcomes:</i>
+          <p>Visitors will understand the temporal and spatial scale of a star's life cycle.</p>
+        </td>
+
+        <td>
+          <i>Behavioral outcomes:</i>
+          <p>The interactive and variable nature of the exhibit will encourage visitors to experiment with different conditions that produce different stars.</p>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="4"><strong>Primary Exhibition Area</strong></td>
+      </tr>
+      <tr>
+        <td colspan="2">Key Messages</td>
+        <td colspan="2">Functions of This Area</td>
+      </tr>
+
+      <tr>
+        <td colspan="2">
+          <ul>
+            <li>Not all stars have the same origin of life trajectory.</li>
+            <li>The stellar lifespan is on the order of millions to billions of years.</li>
+            <li>Stars can have many fates, including neutron stars, black holes, or interstellar nebula that form new stars</li>
+          </ul>
+        </td>
+        <td colspan="2">
+          <ul>
+            <li>A 10 meter-wide dais holds the primary interactive and informational deisplays, which surrounds the central projection stage that plays the exhibit animation.</li>
+            <li>Large curved separators surround the dais to maximize the luminosity of the projection stage.</li>
+          </ul>
+          <p><strong>Extimated dwell time:</strong> 2-5 minutes</p>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="4"><strong>Look and Feel of This Area</strong></td>
+      </tr>
+      <tr>
+        <td colspan="4">
+          <ul>
+            <li>An enclosed space that is focused on a central hologram projection stage.</li>
+            <li>Provides visitors with the feeling of being in the far reaches of the universe.</li>
+            <li>Visitors may enter the central exhibition to interact with the mechanism if vacant, or observe other visitors' interactions otherwise.</li>
+          </ul>
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Content/Story</strong></td>
+        <td><strong>Interpretation Tools</strong></td>
+        <td><strong>Materials/Resources</strong></td>
+        <td><strong>Target Audience</strong></td>
+      </tr>
+      <tr>
+        <td>Exterior introductory panel</td>
+        <td>Introductory text about the exhibit content and premise (50-100 words)</td>
+        <td>Mounted vinyl for printed descriptions</td>
+        <td>All</td>
+      </tr>
+      <tr>
+        <td>Interactive Panel (1x)</td>
+        <td>Touchscreen display connected to the desktop machine running the exhibit animations</td>
+        <td>Interactive touchscreen</td>
+        <td>All</td>
+      </tr>
+      <tr>
+        <td>Display Panel (2x)</td>
+        <td>Display screens that show the input mass chosen by the interactive panel user, and the years-equivalent value as the animation is playing.</td>
+        <td>Display monitor or screen</td>
+        <td>All</td>
+      </tr>
+      <tr>
+        <td>Holographic Stage</td>
+        <td>A series of projectors and panels that will display the exhibit animation to visitors, giving the illusion that the animated objects are floating in mid air.</td>
+        <td>
+          <ul>
+            <li>Mylar panels (x3)</li>
+            <li>Projectors (x3)</li>
+            <li>White vinyl flooring (x3)</li>
+          </ul>
+        </td>
+        <td>All</td>
+      </tr>
+    </table>
   </div>
 
   <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
+    import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUniformsLib.js";
 
-    const container = document.getElementById('roomContainer');
-    const loading = document.getElementById('loading');
-    const popup = document.getElementById('popup');
-    const popupTitle = document.getElementById('popupTitle');
-    const popupText = document.getElementById('popupText');
-    const closePopup = document.getElementById('closePopup');
+    RectAreaLightUniformsLib.init();
 
-    const MODEL_URL = './exploratorium-v3.fbx';
-    // const META_URL = './objects.json';
-
-    const META_URL = [
-    { name: "dais", description: "This is where all of the objects will stand." },
-    { name: "display", description: "Here's where the description should listed." }
-  ];
+    const container = document.getElementById("sceneWrap");
+    const popup = document.getElementById("popup");
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x20242a);
-    scene.fog = new THREE.Fog(0x20242a, 10, 60);
+    scene.background = new THREE.Color(0x080b12);
+    scene.fog = new THREE.Fog(0x080b12, 20, 300);
 
-    const camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
-    camera.position.set(0, 2, 8);
+    const camera = new THREE.PerspectiveCamera(
+      60,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      5000
+    );
+    camera.position.set(0, 8, 28);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(window.devicePixelRatio);
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.physicallyCorrectLights = true;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 2.8;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.enablePan = true;
+    controls.screenSpacePanning = false;
+    controls.minDistance = 1;
+    controls.maxDistance = 2000;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
-    const hemi = new THREE.HemisphereLight(0xffffff, 0x444444, 1.2);
+    scene.add(new THREE.AmbientLight(0xffffff, 2.2));
+
+    const hemi = new THREE.HemisphereLight(0xddeeff, 0x1a1028, 3.0);
+    hemi.position.set(0, 40, 0);
     scene.add(hemi);
 
-    let hovered = null;
-    const raycaster = new THREE.Raycaster();
-    const mouse = new THREE.Vector2();
-    const clickable = [];
-    const originalMaterials = new Map();
-    let meta = META_URL;
+    const keyLight = new THREE.DirectionalLight(0xffffff, 5.5);
+    keyLight.position.set(20, 30, 20);
+    scene.add(keyLight);
 
-    function showPopup(title, text) {
-      popupTitle.textContent = title;
-      popupText.textContent = text;
-      popup.style.display = 'flex';
+    const fillLight = new THREE.DirectionalLight(0x9fc2ff, 2.2);
+    fillLight.position.set(-20, 10, -18);
+    scene.add(fillLight);
+
+    const backLight = new THREE.DirectionalLight(0xffe6cc, 1.6);
+    backLight.position.set(0, 18, -25);
+    scene.add(backLight);
+
+    const ceilingWash = new THREE.RectAreaLight(0xfff3e0, 220, 50, 30);
+    ceilingWash.position.set(0, 22, 0);
+    ceilingWash.lookAt(0, 0, 0);
+    scene.add(ceilingWash);
+
+    const frontSpot = new THREE.SpotLight(0xffffff, 260, 260, Math.PI / 4, 0.3, 1);
+    frontSpot.position.set(0, 18, 35);
+    frontSpot.target.position.set(0, 4, 0);
+    frontSpot.castShadow = true;
+    scene.add(frontSpot);
+    scene.add(frontSpot.target);
+
+    const backSpot = new THREE.SpotLight(0x9fc2ff, 160, 260, Math.PI / 4, 0.35, 1);
+    backSpot.position.set(0, 14, -35);
+    backSpot.target.position.set(0, 4, 0);
+    scene.add(backSpot);
+    scene.add(backSpot.target);
+
+    const leftSpot = new THREE.SpotLight(0xffffff, 140, 220, Math.PI / 5, 0.45, 1);
+    leftSpot.position.set(-22, 16, 0);
+    leftSpot.target.position.set(-4, 3, 0);
+    scene.add(leftSpot);
+    scene.add(leftSpot.target);
+
+    const rightSpot = new THREE.SpotLight(0xffffff, 140, 220, Math.PI / 5, 0.45, 1);
+    rightSpot.position.set(22, 16, 0);
+    rightSpot.target.position.set(4, 3, 0);
+    scene.add(rightSpot);
+    scene.add(rightSpot.target);
+
+    const corner1 = new THREE.PointLight(0xffcc99, 60, 120, 2);
+    corner1.position.set(-12, 4, 12);
+    scene.add(corner1);
+
+    const corner2 = new THREE.PointLight(0xffcc99, 60, 120, 2);
+    corner2.position.set(12, 4, 12);
+    scene.add(corner2);
+
+    const corner3 = new THREE.PointLight(0x99bfff, 45, 120, 2);
+    corner3.position.set(-12, 4, -12);
+    scene.add(corner3);
+
+    const corner4 = new THREE.PointLight(0x99bfff, 45, 120, 2);
+    corner4.position.set(12, 4, -12);
+    scene.add(corner4);
+
+    const room = new THREE.Group();
+    const floorMat = new THREE.MeshStandardMaterial({ color: 0x11131a, roughness: 1 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x161b26, roughness: 1 });
+
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -2;
+    room.add(floor);
+
+    const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), wallMat);
+    ceiling.rotation.x = Math.PI / 2;
+    ceiling.position.y = 40;
+    room.add(ceiling);
+
+    const backWall = new THREE.Mesh(new THREE.PlaneGeometry(500, 200), wallMat);
+    backWall.position.set(0, 18, -120);
+    room.add(backWall);
+
+    const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(500, 200), wallMat);
+    leftWall.rotation.y = Math.PI / 2;
+    leftWall.position.set(-120, 18, 0);
+    room.add(leftWall);
+
+    const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(500, 200), wallMat);
+    rightWall.rotation.y = -Math.PI / 2;
+    rightWall.position.set(120, 18, 0);
+    room.add(rightWall);
+
+    scene.add(room);
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const clickableMeshes = [];
+    const hoveredState = new Map();
+
+    const metadata = {
+      dais: "Support structure for the exhibit.",
+      "informational-display-1": "Informational display for visitors who are not using the interactive display.",
+      "informational-display-2": "Informational display for visitors who are not using the interactive display.",
+      "interactive-display": "Touchscreen for visitors to interact with the exhibit.",
+      projector: "Projects the interactive display animation onto the spherical display.",
+      "projector.001": "Projects the interactive display animation onto the spherical display.",
+      "projector.002": "Projects the interactive display animation onto the spherical display.",
+      "standin-human": "2m-tall human figure for scale.",
+      "star-platform": "Support structure for the spherical star display.",
+      "star-screen": "Spherical display for the interactive exhibit.",
+      "surrounding-panels": "Enclosure for the exhibit, and to darken the interior as much as possible."
+    };
+
+    function showPopup(name) {
+      popup.textContent = `${name}: ${metadata[name] || "No description available."}`;
+      popup.style.display = "block";
     }
 
-    closePopup.addEventListener('click', () => popup.style.display = 'none');
-    popup.addEventListener('click', (e) => {
-      if (e.target === popup) popup.style.display = 'none';
-    });
+    function hidePopup() {
+      popup.style.display = "none";
+    }
 
-    function setHighlight(mesh, on) {
+    function saveState(mesh) {
+      if (hoveredState.has(mesh)) return;
+      hoveredState.set(mesh, {
+        emissive: mesh.material && !Array.isArray(mesh.material) && mesh.material.emissive ? mesh.material.emissive.clone() : null,
+        emissiveIntensity: mesh.material && !Array.isArray(mesh.material) && "emissiveIntensity" in mesh.material ? mesh.material.emissiveIntensity : null
+      });
+    }
+
+    function setHover(mesh, enabled) {
       if (!mesh || !mesh.material) return;
-      if (on) {
-        if (!originalMaterials.has(mesh)) originalMaterials.set(mesh, mesh.material.clone());
-        const m = mesh.material;
-        if ('emissive' in m) m.emissive.setHex(0x444444);
-        if ('roughness' in m) m.roughness = Math.max(0, m.roughness - 0.15);
-        if ('metalness' in m) m.metalness = Math.min(1, (m.metalness ?? 0) + 0.1);
-      } else if (originalMaterials.has(mesh)) {
-        mesh.material.dispose?.();
-        mesh.material = originalMaterials.get(mesh).clone();
+      saveState(mesh);
+
+      const apply = (mat) => {
+        if (!mat) return;
+        if ("emissive" in mat && mat.emissive) {
+          mat.emissive.set(enabled ? 0x3355ff : 0x000000);
+          if ("emissiveIntensity" in mat) mat.emissiveIntensity = enabled ? 0.55 : 0.0;
+        }
+        if ("needsUpdate" in mat) mat.needsUpdate = true;
+      };
+
+      if (Array.isArray(mesh.material)) {
+        mesh.material.forEach(apply);
+      } else {
+        apply(mesh.material);
       }
+    }
+
+    function collectClickableMeshes(root) {
+      root.traverse((child) => {
+        if (child.isMesh) clickableMeshes.push(child);
+      });
+    }
+
+    function getMetaKey(mesh) {
+      const n = (mesh.name || "").trim();
+      if (n && metadata[n]) return n;
+      const p = (mesh.parent?.name || "").trim();
+      if (p && metadata[p]) return p;
+      return n || p || null;
+    }
+
+    function fitCameraToObject(object) {
+      const box = new THREE.Box3().setFromObject(object);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+
+      controls.target.copy(center);
+
+      const maxDim = Math.max(size.x, size.y, size.z);
+      const fov = THREE.MathUtils.degToRad(camera.fov);
+      let distance = (maxDim / 2) / Math.tan(fov / 2);
+      distance *= 1.7;
+
+      camera.position.set(center.x, center.y + maxDim * 0.08, center.z + distance);
+      camera.near = Math.max(0.01, maxDim / 1000);
+      camera.far = Math.max(1000, maxDim * 20);
+      camera.updateProjectionMatrix();
+      camera.lookAt(center);
+
+      controls.minDistance = Math.max(0.1, maxDim / 100);
+      controls.maxDistance = maxDim * 20;
+      controls.update();
     }
 
     function updateHover(event) {
       const rect = renderer.domElement.getBoundingClientRect();
-      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
-      raycaster.setFromCamera(mouse, camera);
-      const hits = raycaster.intersectObjects(clickable, true);
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(clickableMeshes, true);
       const hit = hits.length ? hits[0].object : null;
-      const root = hit ? hit.userData.hoverRoot || hit : null;
 
-      if (hovered && hovered !== root) setHighlight(hovered, false);
-      hovered = root;
+      if (hoveredMesh && hoveredMesh !== hit) {
+        setHover(hoveredMesh, false);
+        hoveredMesh = null;
+        renderer.domElement.style.cursor = "default";
+      }
 
-      if (hovered) {
-        setHighlight(hovered, true);
-        container.style.cursor = 'pointer';
-      } else {
-        container.style.cursor = 'default';
+      if (hit) {
+        hoveredMesh = hit;
+        setHover(hoveredMesh, true);
+        renderer.domElement.style.cursor = "pointer";
       }
     }
 
-    function getMetaForName(name) {
-      return meta.find(o => o.name === name);
+    function handleClick() {
+      if (!hoveredMesh) return;
+      const key = getMetaKey(hoveredMesh);
+      if (key) showPopup(key);
     }
 
-    renderer.domElement.addEventListener('pointermove', updateHover);
+    const loader = new FBXLoader();
+    loader.load(
+      "./exploratorium-v3a.fbx",
+      (object) => {
+        object.traverse((child) => {
+          if (!child.isMesh) return;
 
-    renderer.domElement.addEventListener('pointerdown', (event) => {
-      const rect = renderer.domElement.getBoundingClientRect();
-      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-
-      raycaster.setFromCamera(mouse, camera);
-      const hits = raycaster.intersectObjects(clickable, true);
-      if (!hits.length) return;
-
-      const hit = hits[0].object.userData.hoverRoot || hits[0].object;
-      const info = getMetaForName(hit.name);
-      if (info) showPopup(info.name, info.description);
-    });
-
-    //#########use this if loading from a json file
-    // async function loadMetadata() {
-    //   const res = await fetch(META_URL);
-    //   return await res.json();
-    // }
-
-    function loadMetadata() {
-       return Promise.resolve(meta);
-    }
-
-    function collectMaterialsAndLights(root) {
-      root.traverse((child) => {
-        if (child.isMesh) {
           child.castShadow = true;
           child.receiveShadow = true;
-          if (child.name) clickable.push(child);
-        }
-        if (child.isLight) scene.add(child);
-      });
-    }
 
-    function markClickableByNames(root, names) {
-      root.traverse((child) => {
-        if (child.isMesh && names.includes(child.name)) {
-          child.userData.hoverRoot = child;
-          clickable.push(child);
-        }
-      });
-    }
+          if (child.material) {
+            if (Array.isArray(child.material)) {
+              child.material.forEach((mat) => {
+                if (!mat) return;
+                mat.side = THREE.DoubleSide;
+                mat.needsUpdate = true;
+              });
+            } else {
+              child.material.side = THREE.DoubleSide;
+              child.material.needsUpdate = true;
+            }
+          }
+        });
 
-    async function init() {
-      meta = await loadMetadata();
+        collectClickableMeshes(object);
+        scene.add(object);
+        fitCameraToObject(object);
+      },
+      undefined,
+      (err) => console.error(err)
+    );
 
-      const loader = new FBXLoader();
-      loader.load(
-        MODEL_URL,
-        (fbx) => {
-          fbx.scale.setScalar(0.01);
-          scene.add(fbx);
-          collectMaterialsAndLights(fbx);
-          markClickableByNames(fbx, meta.map(o => o.name));
+    window.addEventListener("pointermove", updateHover);
+    window.addEventListener("click", handleClick);
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") hidePopup();
+    });
 
-          const box = new THREE.Box3().setFromObject(fbx);
-          const size = box.getSize(new THREE.Vector3()).length();
-          const center = box.getCenter(new THREE.Vector3());
-
-          controls.target.copy(center);
-          camera.position.copy(center).add(new THREE.Vector3(0, size * 0.2, size * 0.6));
-          controls.update();
-
-          loading.style.display = 'none';
-        },
-        undefined,
-        (err) => {
-          loading.textContent = 'Failed to load FBX or metadata.';
-          console.error(err);
-        }
-      );
-    }
+    window.addEventListener("resize", () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
 
     function animate() {
       requestAnimationFrame(animate);
@@ -282,211 +523,8 @@
     }
 
     animate();
-    init();
 
-    window.addEventListener('resize', () => {
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    });
+
   </script>
-
-
-  <!-- <script type="module">
-  import * as THREE from "three";
-  import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-  import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
-
-//   const container = document.getElementById("sceneWrap");
-  const container = document.getElementById("roomContainer");
-  const popup = document.getElementById("popup");
-
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x111111);
-
-  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(window.devicePixelRatio);
-  renderer.setSize(container.clientWidth, container.clientHeight);
-  container.appendChild(renderer.domElement);
-
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-
-  scene.add(new THREE.AmbientLight(0xffffff, 1.2));
-  const dir = new THREE.DirectionalLight(0xffffff, 1.5);
-  dir.position.set(3, 5, 2);
-  scene.add(dir);
-
-  const raycaster = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
-
-  let hoveredMesh = null;
-  const clickableMeshes = [];
-  const originalMaterials = new Map();
-
-  const metadata = {
-    "dais": "Platform that holds everything.",
-    "Sphere": "Should be the sun",
-    "display": "There's going to be some text here."
-  };
-
-  function showPopup(name) {
-    popup.textContent = `${name}: ${metadata[name] || "No description available."}`;
-    popup.style.display = "block";
-  }
-
-  function hidePopup() {
-    popup.style.display = "none";
-  }
-
-  function storeOriginalMaterial(mesh) {
-    if (originalMaterials.has(mesh)) return;
-
-    if (Array.isArray(mesh.material)) {
-      originalMaterials.set(mesh, mesh.material.map(m => m.clone()));
-    } else if (mesh.material && typeof mesh.material.clone === "function") {
-      originalMaterials.set(mesh, mesh.material.clone());
-    } else {
-      originalMaterials.set(mesh, null);
-    }
-  }
-
-  function setHighlight(mesh, enabled) {
-    if (!mesh) return;
-    storeOriginalMaterial(mesh);
-
-    if (Array.isArray(mesh.material)) {
-      if (enabled) {
-        mesh.material.forEach(mat => {
-          if (mat && "emissive" in mat) {
-            mat.emissive.set(0x3333ff);
-            mat.emissiveIntensity = 0.8;
-          }
-        });
-      } else {
-        const orig = originalMaterials.get(mesh);
-        if (orig) mesh.material = orig.map(m => m.clone());
-      }
-    } else if (mesh.material) {
-      if (enabled) {
-        if ("emissive" in mesh.material) {
-          mesh.material.emissive.set(0x3333ff);
-          mesh.material.emissiveIntensity = 0.8;
-        } else {
-          mesh.material.color?.set(0x66aaff);
-        }
-      } else {
-        const orig = originalMaterials.get(mesh);
-        if (orig) mesh.material = orig.clone();
-      }
-    }
-  }
-
-  function collectClickableMeshes(root) {
-    root.traverse((child) => {
-      if (child && child.isMesh && child.name) {
-        clickableMeshes.push(child);
-      }
-    });
-  }
-
-  function findMetadataName(mesh) {
-    if (!mesh) return null;
-    const name = mesh.name?.trim();
-    if (name && metadata[name]) return name;
-
-    const parentName = mesh.parent?.name?.trim();
-    if (parentName && metadata[parentName]) return parentName;
-
-    return name || parentName || null;
-  }
-
-  function updateHover(event) {
-    const rect = renderer.domElement.getBoundingClientRect();
-    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-
-    raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObjects(clickableMeshes, true);
-
-    const hit = hits.length ? hits[0].object : null;
-
-    if (hoveredMesh && hoveredMesh !== hit) {
-      setHighlight(hoveredMesh, false);
-      hoveredMesh = null;
-      renderer.domElement.style.cursor = "default";
-    }
-
-    if (hit) {
-      hoveredMesh = hit;
-      setHighlight(hoveredMesh, true);
-      renderer.domElement.style.cursor = "pointer";
-    }
-  }
-
-  function handleClick() {
-    if (!hoveredMesh) return;
-    const key = findMetadataName(hoveredMesh);
-    if (key) showPopup(key);
-  }
-
-  async function init() {
-    const loader = new FBXLoader();
-
-    loader.load("./exploratorium-v3.fbx", (object) => {
-      object.traverse((child) => {
-        if (child && child.isMesh) {
-          child.castShadow = true;
-          child.receiveShadow = true;
-        }
-      });
-
-      collectClickableMeshes(object);
-      scene.add(object);
-
-      const box = new THREE.Box3().setFromObject(object);
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
-
-      controls.target.copy(center);
-
-      const maxDim = Math.max(size.x, size.y, size.z);
-      const fov = camera.fov * Math.PI / 180;
-      let cameraZ = Math.abs(maxDim / 2 / Math.tan(fov / 2));
-      cameraZ *= 1.6;
-
-      camera.position.set(center.x, center.y + maxDim * 0.2, center.z + cameraZ);
-      camera.lookAt(center);
-    });
-  }
-
-  window.addEventListener("pointermove", updateHover);
-  window.addEventListener("click", handleClick);
-  window.addEventListener("keydown", (e) => { if (e.key === "Escape") hidePopup(); });
-
-  window.addEventListener("resize", () => {
-    const w = container.clientWidth;
-    const h = container.clientHeight;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-  });
-
-  function animate() {
-    requestAnimationFrame(animate);
-    controls.update();
-    renderer.render(scene, camera);
-  }
-
-  await init();
-  animate();
-</script> -->
-
-
-
-
 </body>
 </html>

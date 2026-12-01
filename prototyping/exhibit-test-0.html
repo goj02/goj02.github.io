@@ -5,10 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Exhibit Design Example</title>
   <style>
+    a:link {
+      color:#cccccc;
+    }
+    a:visited{
+      color:#aaaaaa;
+    }
     html, body {
       margin: 0;
-      height: 100%;
-      overflow: hidden;
+      min-height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
       font-family: system-ui, sans-serif;
       background: #111;
       color: #eee;
@@ -22,17 +29,18 @@
     #sceneWrap {
       position: relative;
       width: 100%;
-      height: calc(70vh - 50px);
+      height: 70vh;
+      min-height: 480px;
       overflow: hidden;
       margin-bottom: 50px;
     }
 
     #info {
-      height: calc(30vh - 50px);
+      height: auto;
+      min-height: 30vh;
       padding: 16px;
       background: #1b1b1b;
       box-sizing: border-box;
-      overflow: auto;
     }
 
     #popup {
@@ -76,8 +84,161 @@
       Click on objects in the exhibit visualization to see its description.
     </p>
     <p><strong>
-      <a href="media/StarLifecycleExhibit-InterpretiveMasterPlan.pdf" target="_blank" rel="noreferrer">Click to view the Interpretive Master Plan.</a>
+      <a color="111111" href="media/StarLifecycleExhibit-InterpretiveMasterPlan.pdf" target="_blank" rel="noreferrer">Click to view the printable Interpretive Master Plan.</a>
     </strong></p>
+
+
+    <table border="1" cellpadding="6" cellspacing="0" background-color="00ee11">
+      <tr>
+        <th colspan="4">Stellar Life Cycle Interpretive Master Plan</th>
+      </tr>
+      <tr>
+        <td colspan="4"><strong>Overarching Theme</strong></th>
+      </tr>
+      <tr>
+        <td colspan="4"><i>Interactive demonstration of the life cycle of stars</i></td>
+      </tr>
+      <tr>
+        <td colspan="4"><strong>Key Messages</strong></td>
+      </tr>
+      <tr>
+        <td colspan="4">
+          <ul>
+            <li>Stars are formed when interstellar gas and dust are compressed by gravity.</li>
+            <li>Stars may have different characteristics and fates depending
+              on the amounf of mass that formed the star, and the interactions with gravity.
+            </li>
+            <li>The remnants of dead stars form the basis for new stars.</li>
+          </ul>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="4"><strong>Target Audiences</strong></td>
+      </tr>
+      <tr>
+        <td colspan="4">General audiences, ages 5+</td>
+      </tr>
+
+      <tr>
+        <td colspan="4"><strong>Learning Outcomes</strong></td>
+      </tr>
+
+      <tr>
+        <td>
+          <i>Intellectual outcomes:</i>
+          <p>Visitors will learn how stars form, what occurs
+            during their lifetime, and what happens at the end 
+            of their lifetime.
+          </p>
+        </td>
+
+        <td colspan="2">
+          <i>Emotional outcomes:</i>
+          <p>Visitors will understand the temporal and spatial
+            scale of a star's life cycle.
+          </p>
+        </td>
+
+        <td>
+          <i>Behavioral outcomes:</i>
+          <p>The interactive and variable nature of the exhibit
+            will encourage visitors to experiment with different
+            conditions that produce different stars.
+          </p>
+        </td>
+      </tr>
+
+       <tr>
+      <td colspan="4"><strong>Primary Exhibition Area</strong></td>
+    </tr>
+    <tr>
+      <td colspan="2">Key Messages</td>
+      <td colspan="2">Functions of This Area</td>
+    </tr>
+
+    <tr>
+      <td colspan="2">
+        <ul>
+          <li>Not all stars have the same origin of life trajectory.</li>
+          <li>The stellar lifespan is on the order of millions to billions of years.</li>
+          <li>Stars can have many fates, including neutron stars, black holes,
+            or interstellar nebula that form new stars
+          </li>
+        </ul>
+      </td>
+      <td colspan="2">
+        <ul>
+          <li>A 10 meter-wide dais holds the primary interactive and informational
+            deisplays, which surrounds the central projection stage that plays the exhibit animation.
+          </li>
+          <li>Large curved separators surround the dais to maximize the luminosity of the projection stage.</li>  
+        </ul>
+        <p><strong>Extimated dwell time:</strong> 2-5 minutes</p>
+      </td>
+    </tr>
+
+
+    <tr>
+      <td colspan="4"><strong>Look and Feel of This Area</strong></td>
+    </tr>
+    <tr> 
+      <td colspan="4">
+        <ul>
+          <li>An enclosed space that is focused on a central hologram projection stage.</li>
+          <li>Provides visitors with the feeling of being in the far reaches of the universe.</li>
+          <li>Visitors may enter the central exhibition to interact with the mechanism
+            if vacant, or observe other visitors' interactions otherwise.
+          </li>
+        </ul>
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>Content/Story</strong></td>
+      <td><strong>Interpretation Tools</strong></td>
+      <td><strong>Materials/Resources</strong></td>
+      <td><strong>Target Audience</strong></td>
+    </tr>
+    <tr>
+      <td>Exterior introductory panel</td>
+      <td>Introductory text about the exhibit content and premise (50-100 words)</td>
+      <td>Mounted vinyl for printed descriptions</td>
+      <td>All</td>
+    </tr>
+    <tr>
+      <td>Interactive Panel (1x)</td>
+      <td>Touchscreen display connected to the desktop machine running the exhibit animations</td>
+      <td>Interactive touchscreen</td>
+      <td>All</td>
+    </tr>
+    <tr>
+      <td>Display Panel (2x)</td>
+      <td>Display screens that show the input mass chosen by the interactive panel
+        user, and the years-equivalent value as the animation is playing.
+      </td>
+      <td>Display monitor or screen</td>
+      <td>All</td>
+    </tr>
+    <tr>
+      <td>Holographic Stage</td>
+      <td>A series of projectors and panels that will display the exhibit
+        animation to visitors, giving the illusion that the animated objects 
+        are floating in mid air.
+      </td>
+      <td>
+        <ul>
+          <li>Mylar panels (x3)</li>
+          <li>Projectors (x3)</li>
+          <li>White vinyl flooring (x3)</li>
+        </ul>
+      </td>
+      <td>All</td>
+    </tr>
+
+    </table>
+
+   
   </div>
 
   <script type="module">
